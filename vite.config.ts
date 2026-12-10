@@ -2,6 +2,8 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
 
+const API_URL = "https://telegram-crm-backend-pxrp.onrender.com";
+
 export default defineConfig({
   plugins: [react()],
   resolve: {
@@ -14,12 +16,12 @@ export default defineConfig({
     host: "0.0.0.0",
     proxy: {
       "/api": {
-        target: "http://127.0.0.1:8000",
+        target: API_URL,
         changeOrigin: true,
         secure: false,
       },
       "/health": {
-        target: "http://127.0.0.1:8000",
+        target: API_URL,
         changeOrigin: true,
         secure: false,
       },
